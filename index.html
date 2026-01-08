@@ -270,8 +270,8 @@
         }
 
         .star.active {
-            color: #f39c12;
-            text-shadow: 0 0 10px rgba(243, 156, 18, 0.5);
+  text-shadow: 0 0 10px rgba(0, 0, 0, 0.2);
+}
         }
 
         .comment-box {
@@ -896,8 +896,12 @@
                         <div class="form-group">
                             <label for="review-professor">اختر الدكتور:</label>
                             <select id="review-professor" class="form-control" required>
-                                <option value="">-- اختر الدكتور --</option>
-                            </select>
+  <option value="">-- اختر الدكتور --</option>
+  <option value="hawazen">Dr. Hawazen Metair</option>
+  <option value="halah">Dr. Halah Hasseif</option>
+  <option value="abdullah">Dr. Abdullah Azhari</option>
+  <option value="nihal">Dr. Nihel Halouani</option>
+</select>
                         </div>
                         <div class="form-group">
                             <label for="review-course">اختر المادة:</label>
@@ -1043,7 +1047,7 @@
                         <option value="كلية الهندسة">كلية الهندسة</option>
                     </select>
                     <textarea id="course-description" placeholder="وصف المادة" required></textarea>
-                    <button type="submit" class="admin-btn">إضافة مادة</button>
+f                    <button type="submit" class="admin-btn">إضافة مادة</button>
                 </form>
             </div>
         </div>
@@ -1404,20 +1408,27 @@
 
         // نظام النجوم لتقييم الطلاب
         function rateStudentCategory(star, category) {
-            const stars = star.parentElement.querySelectorAll('.star');
-            const rating = Array.from(stars).indexOf(star) + 1;
-            
-            stars.forEach((s, index) => {
-                if (index < rating) {
-                    s.classList.add('active');
-                } else {
-                    s.classList.remove('active');
-                }
-            });
-            
-            studentRatings[category] = rating;
-            console.log(`تم تقييم ${category}: ${rating} نجوم`);
-        }
+  const stars = star.parentElement.querySelectorAll('.star');
+  const rating = Array.from(stars).indexOf(star) + 1;
+
+  let color = '#f39c12'; // الافتراضي
+
+  if (rating === 1) color = 'red';
+  else if (rating === 3) color = 'gold';
+  else if (rating >= 4) color = 'green';
+
+  stars.forEach((s, index) => {
+    if (index < rating) {
+      s.classList.add('active');
+      s.style.color = color;
+    } else {
+      s.classList.remove('active');
+      s.style.color = '#ddd';
+    }
+  });
+
+  studentRatings[category] = rating;
+}
 
         // 🔧 تصحيح دوال الحذف
         async function deleteStudentReview(reviewId) {
@@ -2374,6 +2385,47 @@
         document.addEventListener('DOMContentLoaded', function() {
             showSection('home');
         });
-    </script>
+       document.querySelectorAll('.stars').forEach(starsBox => {
+  const stars = starsBox.querySelectorAll('.star');
+
+  stars.forEach((star, index) => {
+    star.addEventListener('click', () => {
+
+      stars.forEach(s => {
+        s.classList.remove('active');
+        s.style.color = '#ddd';
+      });
+
+      for (let i = 0; i <= index; i++) {
+        stars[i].classList.add('active');
+      }
+
+      let color = '#f39c12';
+
+      if (index + 1 === 1) color = 'red';
+      else if (index + 1 === 3) color = 'gold';
+      else if (index + 1 >= 4) color = 'green';
+
+      stars.forEach(s => {
+        if (s.classList.contains('active')) {
+          s.style.color = color;
+        }
+      });
+
+    });
+  });
+});
+    
+  
+
+ 
+</script>
 </body>
+
 </html>
+
+
+
+
+
+
